@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nilai default; ditimpa oleh <style> di layout sesuai Pengaturan Tampilan. */
+:root {
+    --c-primary: 212 160 60;
+    --c-primary-dark: 184 134 42;
+    --c-primary-light: 250 244 230;
+    --c-secondary: 11 46 111;
+    --c-secondary-dark: 7 29 71;
+    --c-secondary-light: 231 236 245;
+    --font-heading: 'Plus Jakarta Sans';
+    --font-body: 'Inter';
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-white font-sans text-ink antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-heading tracking-tight;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-primary ring-offset-2;
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-site px-5 sm:px-6 lg:px-8;
+    }
+
+    .section {
+        @apply py-20 sm:py-24 lg:py-28;
+    }
+
+    .eyebrow {
+        @apply text-sm font-semibold uppercase tracking-[0.14em] text-primary;
+    }
+
+    .section-title {
+        @apply mt-3 text-3xl font-bold leading-tight text-ink sm:text-4xl;
+    }
+
+    .section-lead {
+        @apply mt-4 text-base leading-relaxed text-muted sm:text-lg;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary text-secondary-dark shadow-sm hover:bg-primary-dark hover:text-white;
+    }
+
+    .btn-secondary {
+        @apply btn bg-secondary text-white hover:bg-secondary-dark;
+    }
+
+    .btn-outline-light {
+        @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
+    }
+
+    .btn-outline {
+        @apply btn border border-slate-200 text-ink hover:border-secondary hover:text-secondary;
+    }
+
+    .card {
+        @apply rounded-2xl border border-slate-200/70 bg-white shadow-soft;
+    }
+
+    .card-hover {
+        @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+    }
+
+    .icon-tile {
+        @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary/5 text-secondary;
+    }
+
+    .form-input {
+        @apply block w-full rounded-xl border-slate-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:ring-primary;
+    }
+
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .form-error {
+        @apply mt-1.5 text-sm text-red-600;
+    }
+
+    /* ===== Admin ===== */
+    .admin-input {
+        @apply block w-full rounded-xl border-slate-200 text-sm focus:border-primary focus:ring-primary;
+    }
+
+    .admin-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .admin-card {
+        @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+    }
+
+    .admin-th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500;
+    }
+
+    .admin-td {
+        @apply px-4 py-3 align-middle text-sm text-slate-700;
+    }
+}
+
+@layer utilities {
+    /* Animasi fade-up saat scroll — hanya aktif bila JS berjalan */
+    .js [data-animate] {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--delay, 0ms);
+    }
+
+    .js [data-animate].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .js [data-animate] {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .bg-network {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08'%3E%3Cpath d='M10 20 60 8l46 30 44-12M10 20l22 52 28-64M32 72l74-34M32 72l38 50 36-84M70 122l50 18 30-80-44-22M120 140l30-80M70 122 10 150M150 26v34'/%3E%3C/g%3E%3Cg fill='%23D4A03C' fill-opacity='.35'%3E%3Ccircle cx='10' cy='20' r='2'/%3E%3Ccircle cx='60' cy='8' r='1.5'/%3E%3Ccircle cx='106' cy='38' r='2'/%3E%3Ccircle cx='150' cy='26' r='1.5'/%3E%3Ccircle cx='32' cy='72' r='2'/%3E%3Ccircle cx='70' cy='122' r='2'/%3E%3Ccircle cx='120' cy='140' r='1.5'/%3E%3Ccircle cx='150' cy='60' r='2'/%3E%3Ccircle cx='10' cy='150' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+}
