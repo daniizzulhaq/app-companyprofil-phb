@@ -148,6 +148,25 @@ class AdminPanelTest extends TestCase
             ->assertSessionHasErrors('maps_embed');
     }
 
+    public function test_contact_socials_can_be_managed_and_appear_in_footer(): void
+    {
+        $this->actingAs($this->admin)->get(route('admin.settings.edit'))->assertOk()->assertSee('name="social_telegram"', false);
+
+        $this->put(route('admin.settings.update'), [
+            'company_name' => 'PASUKAN HUDANG BERANG',
+            'whatsapp' => '081299998888',
+            'social_instagram' => 'https://instagram.com/contoh',
+            'social_telegram' => 'https://t.me/contoh',
+            'social_x' => '',
+        ])->assertSessionHasNoErrors();
+
+        $this->get('/')->assertOk()
+            ->assertSee('href="https://wa.me/6281299998888"', false)
+            ->assertSee('href="https://instagram.com/contoh"', false)
+            ->assertSee('href="https://t.me/contoh"', false)
+            ->assertDontSee('X (Twitter)');
+    }
+
     public function test_post_publish_sets_date_and_slug(): void
     {
         $this->actingAs($this->admin)->post(route('admin.posts.store'), [

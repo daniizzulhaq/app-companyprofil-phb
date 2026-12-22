@@ -74,10 +74,16 @@ return [
 
     'socials' => [
         'instagram' => 'Instagram',
+        'telegram' => 'Telegram',
         'facebook' => 'Facebook',
         'linkedin' => 'LinkedIn',
         'youtube' => 'YouTube',
         'tiktok' => 'TikTok',
         'x' => 'X (Twitter)',
     ],
+
+    /*
+    | Media sosial yang tampil di kolom "Kontak" footer. Sisanya tampil sebagai ikon di bawah deskripsi.
+    */
+    'contact_socials' => ['instagram', 'telegram', 'x'],
 ];

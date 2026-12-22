@@ -1,5 +1,6 @@
 @php
     $socials = collect(config('site.socials'))->map(fn ($label, $key) => ['key' => $key, 'label' => $label, 'url' => setting("social_{$key}")])->filter(fn ($s) => $s['url']);
+    [$contactSocials, $socials] = $socials->partition(fn ($s) => in_array($s['key'], config('site.contact_socials'), true));
     $links = collect([
         ['about', __('site.nav.about')],
         ['services', __('site.nav.services')],
@@ -57,8 +58,11 @@
                     <li class="flex gap-3"><x-icon name="envelope" class="h-5 w-5 shrink-0 text-primary" /><a href="mailto:{{ setting('email') }}" class="hover:text-primary">{{ setting('email') }}</a></li>
                 @endif
                 @if (setting('whatsapp'))
-                    <li class="flex gap-3"><x-icon name="phone" class="h-5 w-5 shrink-0 text-primary" /><a href="{{ wa_link() }}" target="_blank" rel="noopener" class="hover:text-primary">{{ setting('phone', '+'.wa_number()) }}</a></li>
+                    <li class="flex gap-3"><x-social-icon name="whatsapp" class="h-5 w-5 shrink-0 text-primary" /><a href="{{ wa_link() }}" target="_blank" rel="noopener" class="hover:text-primary">{{ setting('phone', '+'.wa_number()) }}</a></li>
                 @endif
+                @foreach ($contactSocials as $social)
+                    <li class="flex gap-3"><x-social-icon :name="$social['key']" class="h-5 w-5 shrink-0 text-primary" /><a href="{{ $social['url'] }}" target="_blank" rel="noopener" class="hover:text-primary">{{ $social['label'] }}</a></li>
+                @endforeach
             </ul>
         </div>
     </div>
